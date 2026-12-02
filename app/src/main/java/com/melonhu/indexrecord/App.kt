@@ -25,6 +25,7 @@ class App : Application(), ImageLoaderFactory {
         com.melonhu.indexrecord.search.SearchRuntime.init(this)
         DataProcessor.start(ObjectBox.store)
         com.melonhu.indexrecord.sync.RecordSyncBridge.init(this)
+        com.melonhu.indexrecord.logic.AutoBackupRunner.runIfDue(this)
 
         // 仅在 Debug 模式下开启浏览器调试
         if (BuildConfig.DEBUG) {
