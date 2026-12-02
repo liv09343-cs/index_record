@@ -22,6 +22,7 @@ class App : Application(), ImageLoaderFactory {
 
         // 初始化数据库
         ObjectBox.init(this)
+        com.melonhu.indexrecord.logic.DiagnosticsRecorder.init(this)
         com.melonhu.indexrecord.search.SearchRuntime.init(this)
         DataProcessor.start(ObjectBox.store)
         com.melonhu.indexrecord.sync.RecordSyncBridge.init(this)
